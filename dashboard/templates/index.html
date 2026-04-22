@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS Tunnel Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="top-nav">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>DNS Tunnel Detector</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span>
+                <span>Aktif İzleme</span>
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-title">Toplam Sorgu</div>
+                <div class="stat-value" id="val-total">0</div>
+                <div class="stat-bg-icon">🌐</div>
+            </div>
+            <div class="stat-card alert-card">
+                <div class="stat-title">Şüpheli Sorgular</div>
+                <div class="stat-value" id="val-suspicious">0</div>
+                <div class="stat-bg-icon">⚠️</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Aktif Katılımcı IP</div>
+                <div class="stat-value" id="val-ips">0</div>
+                <div class="stat-bg-icon">💻</div>
+            </div>
+        </section>
+
+        <section class="main-content">
+            <div class="chart-container glass-panel">
+                <h2 class="panel-title">Canlı Trafik Hacmi</h2>
+                <div style="position: relative; height:300px; width:100%">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="top-ips-container glass-panel">
+                <h2 class="panel-title">Tünel Tespiti: İlk 5 IP</h2>
+                <ul id="top-ips-list" class="ip-list">
+                    <!-- Dinamik IP listesi -->
+                </ul>
+            </div>
+        </section>
+
+        <section class="table-container glass-panel">
+            <h2 class="panel-title">Gerçek Zamanlı Sorgu Akışı</h2>
+            <div class="table-wrapper">
+                <table id="queries-table">
+                    <thead>
+                        <tr>
+                            <th>Zaman</th>
+                            <th>Kaynak IP</th>
+                            <th>Requested Domain</th>
+                            <th>Isolation Score</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Ajax ile anlık dökülecek -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
